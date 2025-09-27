@@ -5,7 +5,8 @@ from django.contrib.auth.models import User
 # Create your views here.
 def login_view(request):
     if request.method == 'POST':
-        username = request.POST.get('username')
+        #we are using email as username temperarily
+        username = request.POST.get('email')
         password = request.POST.get('password')
         user = authenticate(request, username=username, password=password)
         if user is not None:
@@ -17,7 +18,8 @@ def login_view(request):
 
 def signup_view(request):
     if request.method == 'POST':
-        username = request.POST.get('username')
+        #we are using email as username temperarily
+        username = request.POST.get('email')
         password = request.POST.get('password')
         confirm_password = request.POST.get('confirm_password')
         if password == confirm_password:
