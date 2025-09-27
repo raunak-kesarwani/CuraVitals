@@ -25,9 +25,11 @@ SECRET_KEY = 'django-insecure-i#awgig1(%1gq6=fyyg=$gh*#f18_0d7jyatfkuc7_ldxe8pr-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['http://logy-unwindable-aurelia.ngrok-free.dev', '*']
 
 LOGIN_URL = 'login_view'
+
+CSRF_TRUSTED_ORIGINS = ['http://logy-unwindable-aurelia.ngrok-free.dev']
 
 # Application definition
 

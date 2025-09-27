@@ -1,55 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Curavitals</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        html, body {
-            font-family: 'Poppins', Arial, sans-serif;
-        }
-        /* Optional: subtle industrial background texture */
-        body {
-            background: linear-gradient(135deg, #23272f 0%, #181a20 100%);
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+CuraVitals
+{% endblock title %}
+{%  block extra_head %}
+<style>
+    html, body {
+    font-family: 'Poppins', Arial, sans-serif;
+    }
+    /* Optional: subtle industrial background texture */
+    body {
+    background: linear-gradient(135deg, #23272f 0%, #181a20 100%);
         }
     </style>
-</head>
-<body class="text-gray-100 bg-[#181a20]">
-    <!-- Navbar -->
-    <nav class="sticky top-0 z-50 bg-[#23272f] bg-opacity-95 shadow-lg">
-        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
-            <div class="flex items-center">
-                <span class="text-2xl font-bold text-orange-400 tracking-wide">Curavitals</span>
-            </div>
-            <ul class="hidden md:flex space-x-8 text-lg font-medium">
-                <li><a href="#home" class="hover:text-orange-400 transition">Home</a></li>
-                <li><a href="#features" class="hover:text-orange-400 transition">Features</a></li>
-                <li><a href="#about" class="hover:text-orange-400 transition">About</a></li>
-                <li><a href="#contact" class="hover:text-orange-400 transition">Contact</a></li>
-            </ul>
-            <!-- Mobile menu button -->
-            <div class="md:hidden">
-                <button id="menu-btn" class="text-gray-100 hover:text-orange-400 focus:outline-none">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-        <!-- Mobile menu -->
-        <div id="mobile-menu" class="md:hidden hidden px-6 pb-4">
-            <ul class="flex flex-col space-y-2 text-lg font-medium">
-                <li><a href="#home" class="hover:text-orange-400 transition">Home</a></li>
-                <li><a href="#features" class="hover:text-orange-400 transition">Features</a></li>
-                <li><a href="#about" class="hover:text-orange-400 transition">About</a></li>
-                <li><a href="#contact" class="hover:text-orange-400 transition">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+{% endblock extra_head %}
+{% block content %}
 
     <!-- Hero Section -->
     <section id="home" class="flex items-center justify-center min-h-[80vh] bg-gradient-to-br from-[#23272f] to-[#181a20] relative">
@@ -139,21 +104,9 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-[#23272f] py-8">
-        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
-            <div class="text-gray-400 text-center md:text-left mb-4 md:mb-0">
-                &copy; 2025 Curavitals. All rights reserved.
-            </div>
-            <ul class="flex space-x-6 text-gray-300 font-medium">
-                <li><a href="#" class="hover:text-orange-400 transition">Privacy Policy</a></li>
-                <li><a href="#" class="hover:text-orange-400 transition">Terms of Service</a></li>
-                <li><a href="#contact" class="hover:text-orange-400 transition">Contact</a></li>
-            </ul>
-        </div>
-    </footer>
-
-    <!-- Smooth scroll for navigation -->
+{% endblock content %}
+{% block extra_scripts %}
+<!-- Smooth scroll for navigation -->
     <script>
         // Mobile menu toggle
         const menuBtn = document.getElementById('menu-btn');
@@ -176,5 +129,4 @@
             });
         });
     </script>
-</body>
-</html>
+{% endblock extra_scripts %}

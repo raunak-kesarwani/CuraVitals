@@ -4,6 +4,10 @@ from django.contrib.auth.models import User
 
 # Create your views here.
 def login_view(request):
+    host = request.headers.get('Host')
+    
+    # Print it to console (for debugging)
+    print("HTTP Host:", host)
     if request.method == 'POST':
         #we are using email as username temperarily
         username = request.POST.get('email')
