@@ -27,6 +27,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+LOGIN_URL = 'login_view'
 
 # Application definition
 
@@ -40,6 +41,7 @@ INSTALLED_APPS = [
     
     # My apps
     'core',
+    'accounts',
 ]
 
 MIDDLEWARE = [

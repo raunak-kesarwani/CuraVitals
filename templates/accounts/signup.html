@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curavitals</title>
+</head>
+<body>
+    <div>
+        <h1>Login</h1>
+        <form action="{% url 'signup_view' %}" method ="POST">
+            {% csrf_token %}
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter your Username" required>
+            </div>
+            <div>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter your Password" required><br>
+                <label for="confirm_password">Confirm Password:</label>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Enter your Confirm Password" required>
+            </div>
+            {{error_message}}
+            <button type="submit">Signup</button>
+        </form>
+        <p>Have an account,<a href="{% url 'login_view' %}">Signup</a></p>
+    </div>
+</body>
+</html>
